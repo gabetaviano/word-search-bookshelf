@@ -38,7 +38,8 @@ li{display:flex;flex-direction:column;align-items:center}
 // Add each new year at the top. cover: image file name. url: Amazon link.
 const books=[
  {year:2026,cover:"",url:""},
- {year:2025,cover:"",url:""}
+ {year:2025,cover:"",url:""},
+ {year:2024,cover:"",url:""}
 ];
 document.getElementById("shelf").innerHTML=books.map(b=>`<li><div class="stand"><div class="cover">${b.cover?`<img src="${b.cover}" alt="${b.year} word search book cover">`:`<strong>${b.year}</strong><span>Sample cover</span>`}</div></div><div class="info">${b.url?`<a href="${b.url}" target="_blank" rel="noopener">Buy ${b.year} on Amazon</a>`:`<small>${b.year} link coming soon</small>`}</div></li>`).join("");
 </script>
