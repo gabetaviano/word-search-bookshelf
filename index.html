@@ -6,7 +6,7 @@
 <title>Year in Word Search</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Space+Mono:wght@400;700&family=Inter:wght@400;600&display=swap">
 <style>
-:root{--fg:#111;--muted:#555;--mark:#ffd23f;--wood:#a8713d;--wood-dark:#6f4523;--card:#f4f4f4}
+:root{--fg:#111;--muted:#555;--wood:#a8713d;--wood-dark:#6f4523;--card:#f4f4f4}
 body{margin:0;background:#fff;color:var(--fg);font:16px/1.5 Inter,system-ui,sans-serif}
 main{max-width:860px;margin:0 auto;padding:40px 16px}
 header{text-align:center;margin-bottom:40px}
@@ -17,13 +17,11 @@ ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(
 li{display:flex;flex-direction:column;align-items:center}
 .stand{width:100%;display:flex;justify-content:center;border-bottom:14px solid var(--wood);box-shadow:0 6px 0 var(--wood-dark)}
 .cover{width:78%;aspect-ratio:8.5/11;background:var(--card);border-radius:2px 5px 0 0;box-shadow:-5px 0 0 var(--wood-dark),0 4px 14px rgb(0 0 0/.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden;text-align:center}
-.cover img{width:100%;height:100%;object-fit:cover}
+.cover a{display:block;width:100%;height:100%}
+.cover a:focus-visible{outline:3px solid var(--fg);outline-offset:-3px}
+.cover img{display:block;width:100%;height:100%;object-fit:cover}
 .cover strong{font:700 28px Fraunces,Georgia,serif}
 .cover span{font:12px "Space Mono",monospace;color:var(--muted)}
-.info{margin-top:18px;text-align:center}
-.info a{display:inline-block;padding:8px 14px;border-radius:6px;background:var(--mark);color:#111;font-weight:600;text-decoration:none}
-.info a:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
-.info small{color:var(--muted);display:block;padding:8px 0}
 </style>
 </head>
 <body>
@@ -35,13 +33,18 @@ li{display:flex;flex-direction:column;align-items:center}
 <ul id="shelf"></ul>
 </main>
 <script>
-// Add each new year at the top. cover: image file name. url: Amazon link.
+// Add each new year at the top. cover: image file name. url: Amazon link (makes the cover clickable).
 const books=[
- {year:2026,cover:"2026.png",url:""},
+ {year:2026,cover:"2026.png",url:"https://link.amazon/B064yOtH5"},
  {year:2025,cover:"2025.png",url:""},
  {year:2024,cover:"",url:""}
 ];
-document.getElementById("shelf").innerHTML=books.map(b=>`<li><div class="stand"><div class="cover">${b.cover?`<img src="${b.cover}" alt="${b.year} word search book cover">`:`<strong>${b.year}</strong><span>Sample cover</span>`}</div></div><div class="info">${b.url?`<a href="${b.url}" target="_blank" rel="noopener">Buy ${b.year} on Amazon</a>`:`<small>${b.year} link coming soon</small>`}</div></li>`).join("");
+function face(b){
+  if(!b.cover) return `<strong>${b.year}</strong><span>Sample cover</span>`;
+  const img=`<img src="${b.cover}" alt="${b.year} word search book cover">`;
+  return b.url?`<a href="${b.url}" target="_blank" rel="noopener" aria-label="Buy the ${b.year} book on Amazon">${img}</a>`:img;
+}
+document.getElementById("shelf").innerHTML=books.map(b=>`<li><div class="stand"><div class="cover">${face(b)}</div></div></li>`).join("");
 </script>
 </body>
 </html>
