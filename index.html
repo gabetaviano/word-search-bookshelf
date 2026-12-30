@@ -12,7 +12,9 @@ main{max-width:860px;margin:0 auto;padding:40px 16px}
 header{text-align:center;margin-bottom:40px}
 h1{margin:0 0 16px}
 h1 img{display:block;margin:0 auto;width:100%;max-width:640px;height:auto}
-header p{margin:0;color:var(--muted)}
+.alert{display:inline-block;padding:12px 24px;border-radius:6px;background:#c40000;color:#fff;font-weight:600;letter-spacing:.04em;text-decoration:none}
+.alert:hover{background:#a30000}
+.alert:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));row-gap:32px}
 li{display:flex;flex-direction:column;align-items:center}
 .stand{width:100%;display:flex;justify-content:center;border-bottom:14px solid var(--wood);box-shadow:0 6px 0 var(--wood-dark)}
@@ -28,7 +30,7 @@ li{display:flex;flex-direction:column;align-items:center}
 <main>
 <header>
 <h1><img src="logo.png" width="800" height="296" alt="Year in Word Search, Vol. 1, 55 puzzles each, answers included"></h1>
-<p>A new puzzle book every year</p>
+<a class="alert" href="https://8bc0c703.sibforms.com/serve/MUIFAJQKwkDrO6KL0WPUixQDWG714LYyS6-8i04cTidTjgp2DMCZcmGlZti2FgApC7f0CJv4aVMZQ2L-XyidUxqDsdbmBMBVOl-7A6Z0ZscZe322Xr9kK4ICk9xKLEsHXoYd9UlRAByiKyjBLTDBwXxNqxz2dksKvy00hQpi9m55kLXBR7A4HSsJsbIPq7kUgYyydTUuABRB-rcAXQ==" target="_blank" rel="noopener">RECEIVE NEW BOOK ALERT</a>
 </header>
 <ul id="shelf"></ul>
 </main>
